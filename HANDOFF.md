@@ -1,14 +1,22 @@
 # Master Agent Handoff — SolReactor (v1 Built -> v2 "Meteora Reactor Rings" Pivot)
 
-## 1. Project Location & Environment (Windows)
-* **Project Root:** `C:\Users\Tanay\.gemini\antigravity\scratch\sol-reactor`
+## 1. Repository, Quick Setup & Environment Notes
+* **GitHub Repository:** `https://github.com/Viper7/sol-reactor` (`https://github.com/Viper7/sol-reactor.git`)
 * **Original Reference Inspiration:** `https://banana-miner-organization.gitbook.io/banana-miner`
-* **OS / Shell:** Windows + Windows PowerShell 5.1.
-  * PowerShell execution policy blocks `npm.ps1` — **always use `npm.cmd`** (`npm.cmd run dev`, `npm.cmd run build`, `npm.cmd test`).
-  * Node.js `v24.13.0` / npm `11.6.2` installed.
-  * Native `cargo` / `solana` / `anchor` CLIs are **not** installed locally on Windows (use Solana Playground `https://beta.solpg.io` or WSL2 if compiling Rust contracts).
+* **Clone & Run on Any Machine:**
+  ```bash
+  git clone https://github.com/Viper7/sol-reactor.git
+  cd sol-reactor
+  npm install
+  npm test
+  npm run dev
+  ```
+* **Original Author Local Path:** `C:\Users\Tanay\.gemini\antigravity\scratch\sol-reactor`
+* **Platform / Dependency Notes:**
+  * On Windows PowerShell 5.1, execution policy may block `npm.ps1` — use `npm.cmd` instead. (On macOS/Linux, standard `npm` works.)
+  * Node.js `v24+` recommended.
   * **Important dependency warning:** Do **not** install `@solana/wallet-adapter-wallets` (its transitive `@stellar/stellar-sdk` postinstall fails on Windows `cmd.exe`). Moreover, the v2 pivot removes browser wallet-connect completely!
-  * **Local Server:** Currently stopped (port `3000`); restart with `npm.cmd run dev` (outside sandbox if the user needs browser access).
+  * Rust/Anchor CLI is optional; if modifying `programs/sol_reactor/src/lib.rs` without local Anchor CLI, use Solana Playground (`https://beta.solpg.io`) or WSL2.
 
 ---
 
