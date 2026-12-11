@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "@solana/wallet-adapter-react-ui/styles.css";
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #141415;
+  color: #ededed;
+  min-height: 100vh;
+  font-feature-settings: "ss01";
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid #5aa7ff;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Range inputs in the strategy panel */
+input[type="range"] {
+  accent-color: #5aa7ff;
+}
+
+/* Wallet adapter button, matched to the secondary button style */
+.wallet-adapter-button-trigger {
+  background: #ededed !important;
+  color: #141415 !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  height: 36px !important;
+  padding: 0 16px !important;
+  font-family: var(--font-sans), system-ui, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.wallet-adapter-button-trigger:hover {
+  background: #ffffff !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "version": "0.1.0",
+  "name": "sol_reactor",
+  "address": "ReacTor111111111111111111111111111111111111",
+  "instructions": [
+    {
+      "name": "initialize",
+      "accounts": [
+        { "name": "authority", "isMut": true, "isSigner": true },
+        { "name": "globalConfig", "isMut": true, "isSigner": false },
+        { "name": "vault", "isMut": true, "isSigner": false },
+        { "name": "systemProgram", "isMut": false, "isSigner": false }
+      ],
+      "args": [{ "name": "treasury", "type": "publicKey" }]
+    },
+    {
+      "name": "igniteReactor",
+      "accounts": [
+        { "name": "authority", "isMut": true, "isSigner": true },
+        { "name": "globalConfig", "isMut": true, "isSigner": false },
+        { "name": "vault", "isMut": true, "isSigner": false },
+        { "name": "systemProgram", "isMut": false, "isSigner": false }
+      ],
+      "args": [{ "name": "seedLamports", "type": "u64" }]
+    },
+    {
+      "name": "deployCores",
+      "accounts": [
+        { "name": "user", "isMut": true, "isSigner": true },
+        { "name": "globalConfig", "isMut": true, "isSigner": false },
+        { "name": "vault", "isMut": true, "isSigner": false },
+        { "name": "treasury", "isMut": true, "isSigner": false },
+        { "name": "userMiner", "isMut": true, "isSigner": false },
+        { "name": "referrerMiner", "isMut": true, "isSigner": false, "isOptional": true },
+        { "name": "systemProgram", "isMut": false, "isSigner": false }
+      ],
+      "args": [{ "name": "lamports", "type": "u64" }]
+    },
+    {
+      "name": "overclockReactor",
+      "accounts": [
+        { "name": "user", "isMut": true, "isSigner": true },
+        { "name": "globalConfig", "isMut": true, "isSigner": false },
+        { "name": "userMiner", "isMut": true, "isSigner": false }
+      ],
+      "args": []
+    },
+    {
+      "name": "extractPlasma",
+      "accounts": [
+        { "name": "user", "isMut": true, "isSigner": true },
+        { "name": "globalConfig", "isMut": true, "isSigner": false },
+        { "name": "vault", "isMut": true, "isSigner": false },
+        { "name": "treasury", "isMut": true, "isSigner": false },
+        { "name": "userMiner", "isMut": true, "isSigner": false },
+        { "name": "systemProgram", "isMut": false, "isSigner": false }
+      ],
+      "args": []
+    },
+    {
+      "name": "upgradeReactor",
+      "accounts": [
+        { "name": "user", "isMut": true, "isSigner": true },
+        { "name": "globalConfig", "isMut": true, "isSigner": false },
+        { "name": "userMiner", "isMut": true, "isSigner": false }
+      ],
+      "args": []
+    },
+    {
+      "name": "settleJackpot",
+      "accounts": [
+        { "name": "caller", "isMut": true, "isSigner": true },
+        { "name": "globalConfig", "isMut": true, "isSigner": false },
+        { "name": "vault", "isMut": true, "isSigner": false },
+        { "name": "winner", "isMut": true, "isSigner": false },
+        { "name": "systemProgram", "isMut": false, "isSigner": false }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "GlobalConfig",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "authority", "type": "publicKey" },
+          { "name": "treasury", "type": "publicKey" },
+          { "name": "marketPlasma", "type": "u128" },
+          { "name": "tvlLamports", "type": "u64" },
+          { "name": "jackpotLamports", "type": "u64" },
+          { "name": "totalCores", "type": "u64" },
+          { "name": "totalParticipants", "type": "u64" },
+          { "name": "totalVolumeLamports", "type": "u64" },
+          { "name": "totalRecycledTaxLamports", "type": "u64" },
+          { "name": "lastDepositor", "type": "publicKey" },
+          { "name": "jackpotEndsAt", "type": "i64" },
+          { "name": "jackpotRound", "type": "u64" },
+          { "name": "started", "type": "bool" },
+          { "name": "configBump", "type": "u8" },
+          { "name": "vaultBump", "type": "u8" }
+        ]
+      }
+    },
+    {
+      "name": "UserMiner",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "owner", "type": "publicKey" },
+          { "name": "referrer", "type": "publicKey" },
+          { "name": "cores", "type": "u64" },
+          { "name": "claimedPlasma", "type": "u64" },
+          { "name": "lastHarvestTs", "type": "i64" },
+          { "name": "lastCompoundTs", "type": "i64" },
+          { "name": "compoundStreak", "type": "u8" },
+          { "name": "consecutiveClaims", "type": "u8" },
+          { "name": "tier", "type": "u8" },
+          { "name": "totalDepositedLamports", "type": "u64" },
+          { "name": "totalClaimedLamports", "type": "u64" },
+          { "name": "totalCompounds", "type": "u64" },
+          { "name": "referralPlasmaEarned", "type": "u64" },
+          { "name": "referralCount", "type": "u32" },
+          { "name": "bump", "type": "u8" }
+        ]
+      }
+    }
+  ]
+}
